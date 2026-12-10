@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GamesCon — Indie & Creator Arcade Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        arcade: {
+                            bg: '#070913',
+                            surface: '#0e1326',
+                            card: '#141b36',
+                            border: '#232e58',
+                            neonCyan: '#00f0ff',
+                            neonPurple: '#a855f7',
+                            neonPink: '#ec4899',
+                            neonEmerald: '#10b981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070913;
+            color: #f8fafc;
+            background-image:
+                radial-gradient(circle at 12% 0%, rgba(168, 85, 247, 0.16), transparent 36%),
+                radial-gradient(circle at 88% 8%, rgba(0, 240, 255, 0.14), transparent 36%),
+                linear-gradient(to bottom, rgba(14, 19, 38, 0.4), #070913 55%);
+        }
+        .cyber-grid-bg {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        .neon-glow {
+            box-shadow: 0 0 28px rgba(0, 240, 255, 0.16), 0 0 56px rgba(168, 85, 247, 0.12);
+        }
+        .game-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 240, 255, 0.55);
+            box-shadow: 0 18px 38px -12px rgba(0, 0, 0, 0.8), 0 0 24px rgba(0, 240, 255, 0.16);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232e58;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38498a;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-arcade-neonCyan selection:text-slate-950 cyber-grid-bg">
+
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2 pointer-events-none"></div>
+
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-[#070913]/85 border-b border-arcade-border/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3.5 group">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-arcade-neonCyan via-blue-500 to-arcade-neonPurple p-[1.5px] shadow-lg shadow-arcade-neonCyan/25 group-hover:scale-105 transition">
+                    <div class="w-full h-full bg-arcade-bg rounded-[14px] flex items-center justify-center">
+                        <i class="fa-solid fa-gamepad text-arcade-neonCyan text-lg sm:text-xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-black text-xl sm:text-2xl tracking-wider bg-gradient-to-r from-white via-cyan-200 to-arcade-neonPurple bg-clip-text text-transparent">
+                            GAMESCON
+                        </span>
+                        <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Live
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 hidden sm:block">Indie & Creator Arcade Hub</p>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-2 bg-arcade-surface/90 p-1.5 rounded-2xl border border-arcade-border">
+                <a href="#featuredSection" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-arcade-card transition">Spotlight</a>
+                <a href="#librarySection" class="px-4 py-1.5 rounded-xl text-xs font-extrabold bg-arcade-neonCyan/15 text-arcade-neonCyan border border-arcade-neonCyan/30 hover:bg-arcade-neonCyan hover:text-slate-950 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Arcade</span>
+                </a>
+                <a href="#communitySection" class="px-4 py-1.5 rounded-xl text-xs font-extrabold bg-arcade-neonPurple/15 text-arcade-neonPurple border border-arcade-neonPurple/30 hover:bg-arcade-neonPurple hover:text-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Community</span>
+                </a>
+                <a href="#creatorsSection" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-300 hover:text-white hover:bg-arcade-card transition">Creators</a>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="accountHeaderBtn" onclick="openAccountModal()" title="Creator Account & CreatorTag"
+                    class="px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-arcade-surface hover:bg-arcade-card border border-arcade-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                    <i class="fa-solid fa-id-badge text-arcade-neonPink"></i>
+                    <span id="headerAccountLabel">Create Account</span>
+                </button>
+                <button onclick="openBackupModal()" title="Export or Import Games JSON"
+                    class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-arcade-surface hover:bg-arcade-card border border-arcade-border text-gray-300 hover:text-white text-sm font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-arcade-neonCyan"></i>
+                    <span class="hidden md:inline">Sync / Share</span>
+                </button>
+                <button onclick="openGameModal()"
+                    class="px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-arcade-neonCyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-arcade-neonCyan/25 transition transform active:scale-95 flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add Game</span>
+                </button>
+            </div>
+        </div>
+        <div class="lg:hidden border-t border-arcade-border/60 bg-[#070913]/95 px-4 py-2 flex items-center justify-center gap-2">
+            <a href="#librarySection" class="flex-1 py-1.5 px-3 rounded-xl bg-arcade-neonCyan/15 border border-arcade-neonCyan/30 text-arcade-neonCyan text-xs font-extrabold text-center flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-gamepad"></i>
+                <span>Arcade</span>
+            </a>
+            <a href="#communitySection" class="flex-1 py-1.5 px-3 rounded-xl bg-arcade-neonPurple/15 border border-arcade-neonPurple/30 text-arcade-neonPurple text-xs font-extrabold text-center flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-comments"></i>
+                <span>Community</span>
+            </a>
+            <a href="#creatorsSection" class="py-1.5 px-3 rounded-xl bg-arcade-surface border border-arcade-border text-gray-300 text-xs font-bold text-center">
+                Creators
+            </a>
+        </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10">
+
+        <section id="featuredSection">
+            <div id="heroSpotlight" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-arcade-surface via-[#121833] to-arcade-card border border-arcade-border p-6 sm:p-10 neon-glow">
+            </div>
+        </section>
+
+        <section id="librarySection" class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-arcade-border/70 pb-5">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-arcade-neonCyan mb-1">
+                        <i class="fa-solid fa-fire"></i> Arcade Catalog
+                    </div>
+                    <h2 class="font-display font-black text-2xl sm:text-3xl text-white tracking-wide">
+                        Playable Releases
+                    </h2>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div id="creatorFilterGroup" class="flex flex-wrap items-center gap-1.5 bg-arcade-surface p-1.5 rounded-2xl border border-arcade-border">
+                    </div>
+
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                        <input id="searchInput" type="text" placeholder="Search games or @tags..."
+                            class="w-full bg-arcade-surface border border-arcade-border focus:border-arcade-neonCyan rounded-2xl pl-9 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none transition" />
+                    </div>
+                </div>
+            </div>
+
+            <div id="genreFilterRow" class="flex items-center gap-2 overflow-x-auto pb-1">
+            </div>
+
+            <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+
+            <div id="emptyState" class="hidden rounded-3xl bg-arcade-surface/80 border border-dashed border-arcade-border p-10 sm:p-16 text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-arcade-neonCyan/20 to-arcade-neonPurple/20 border border-arcade-neonCyan/30 mx-auto flex items-center justify-center text-arcade-neonCyan text-2xl shadow-lg">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+                <div class="max-w-md mx-auto space-y-2">
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white">Your Arcade Floor is Ready</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        No games match this view yet. Create your <span class="text-arcade-neonPink font-semibold">@CreatorTag</span> and publish your first game build to launch it live on GamesCon!
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button onclick="openAccountModal()" class="px-5 py-3 rounded-xl bg-arcade-card hover:bg-arcade-border border border-arcade-border text-white font-bold text-sm transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-id-badge text-arcade-neonPink"></i>
+                        <span>Set CreatorTag</span>
+                    </button>
+                    <button onclick="openGameModal()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-arcade-neonCyan to-blue-500 text-slate-950 font-extrabold text-sm hover:brightness-110 transition inline-flex items-center gap-2 shadow-lg shadow-arcade-neonCyan/20">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>Publish First Game</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="communitySection" class="rounded-3xl bg-arcade-surface/90 border border-arcade-border p-6 sm:p-8 space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-arcade-border/70 pb-5">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-arcade-neonPurple mb-1">
+                        <i class="fa-solid fa-comments"></i> Creator Lounge
+                    </div>
+                    <h3 class="font-display font-black text-xl sm:text-2xl text-white">Creator Community</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Share dev updates, request playtesters, team up on builds, and chat with other creators.</p>
+                </div>
+                <div id="communityTopicFilters" class="flex flex-wrap items-center gap-1.5 bg-arcade-bg/80 p-1.5 rounded-2xl border border-arcade-border">
+                </div>
+            </div>
+
+            <form id="communityPostForm" class="rounded-2xl bg-arcade-card/80 border border-arcade-border p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="communityComposerTag" class="text-xs font-bold text-arcade-neonCyan flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-astronaut"></i> Sign in with a @CreatorTag to post
+                    </span>
+                    <select id="communityTopicSelect" class="bg-arcade-bg border border-arcade-border focus:border-arcade-neonPurple rounded-xl px-3 py-1.5 text-xs font-semibold text-white focus:outline-none">
+                        <option value="General">General Chat</option>
+                        <option value="Dev Log">Dev Log</option>
+                        <option value="Collab">Looking for Collab</option>
+                        <option value="Feedback">Playtest & Feedback</option>
+                    </select>
+                </div>
+                <textarea id="communityMessageInput" rows="2" maxlength="300" required
+                    placeholder="What are you building? Ask other creators for feedback or share a sneak peek..."
+                    class="w-full bg-arcade-bg border border-arcade-border focus:border-arcade-neonPurple rounded-xl p-3 text-sm text-white placeholder-gray-500 focus:outline-none"></textarea>
+                <div class="flex items-center justify-between gap-3">
+                    <span class="text-[11px] text-gray-400">Posts appear with your verified @CreatorTag badge</span>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-gradient-to-r from-arcade-neonPurple to-indigo-500 hover:brightness-110 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-lg shadow-arcade-neonPurple/20">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Post to Community</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="communityFeed" class="space-y-4">
+            </div>
+        </section>
+
+        <section id="creatorsSection" class="rounded-3xl bg-arcade-surface/90 border border-arcade-border p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-arcade-neonPurple">Verified Studio & Community</span>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">Active Creators</h3>
+                </div>
+                <button onclick="openAccountModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-arcade-card hover:bg-arcade-border border border-arcade-border text-xs font-bold text-arcade-neonCyan transition flex items-center gap-2">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Claim Your @CreatorTag</span>
+                </button>
+            </div>
+            <div id="creatorsShowcase" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-arcade-border/80 bg-[#05070f] mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-gamepad text-arcade-neonCyan text-base"></i>
+                <span class="font-display font-bold text-white tracking-wider">GAMESCON</span>
+                <span>• Official Creator Arcade Hub</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-5">
+                <a href="#top" class="hover:text-white transition">Back to Top</a>
+                <button onclick="openAccountModal()" class="hover:text-arcade-neonPink transition">Creator Account</button>
+                <button onclick="openGameModal()" class="hover:text-arcade-neonCyan transition">Admin Publish</button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="playModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-2 sm:p-5">
+        <div class="bg-arcade-surface border border-arcade-border rounded-3xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-4 sm:px-6 py-3.5 bg-arcade-card border-b border-arcade-border flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span id="playModalCreatorBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-arcade-neonCyan/15 text-arcade-neonCyan border border-arcade-neonCyan/30 shrink-0"></span>
+                    <h3 id="playModalTitle" class="font-display font-bold text-base sm:text-lg text-white truncate">Game Title</h3>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="playModalExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden px-3 py-1.5 rounded-xl bg-arcade-surface hover:bg-arcade-border text-xs font-semibold text-gray-200 border border-arcade-border transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        <span class="hidden sm:inline">Open in Tab</span>
+                    </a>
+                    <button onclick="toggleFullscreenPlayer()" title="Fullscreen"
+                        class="p-2 rounded-xl bg-arcade-surface hover:bg-arcade-border text-gray-300 hover:text-white border border-arcade-border transition">
+                        <i class="fa-solid fa-expand"></i>
+                    </button>
+                    <button onclick="closePlayModal()"
+                        class="px-3.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/40 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-xmark"></i>
+                        <span>Exit</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="gameViewportContainer" class="relative flex-1 bg-black flex items-center justify-center overflow-hidden">
+                <iframe id="gameIframe" class="border-0 bg-black origin-center transition-transform duration-150" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
+            </div>
+
+            <div class="px-4 sm:px-6 py-2.5 bg-arcade-card border-t border-arcade-border flex flex-wrap items-center justify-between gap-2 text-xs text-gray-400">
+                <p id="playModalDesc" class="truncate max-w-xl"></p>
+                <div class="flex items-center gap-3 shrink-0">
+                    <button id="toggleFitBtn" onclick="toggleGameScaleMode()" class="px-2.5 py-1 rounded-lg bg-arcade-surface hover:bg-arcade-border text-arcade-neonCyan border border-arcade-border font-semibold transition">
+                        Scale: Auto-Fit
+                    </button>
+                    <span class="hidden sm:inline text-gray-500">Click inside screen to focus controls</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gameFormModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-arcade-surface border border-arcade-border rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl my-auto">
+            <div class="px-6 py-4 bg-arcade-card border-b border-arcade-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-arcade-neonCyan/20 flex items-center justify-center text-arcade-neonCyan">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 id="formModalTitle" class="font-display font-bold text-lg text-white">Add New Game</h3>
+                </div>
+                <button onclick="closeGameModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-arcade-border transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="gameForm" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="editGameId" value="" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Game Title *</label>
+                        <input id="inputTitle" type="text" required placeholder="e.g., Cyber Drift 2099"
+                            class="w-full bg-arcade-card border border-arcade-border focus:border-arcade-neonCyan rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">CreatorTag *</label>
+                        <input id="inputCreator" type="text" required placeholder="e.g., friend's @CreatorTag or your own"
+                            class="w-full bg-arcade-card border border-arcade-border focus:border-arcade-neonCyan rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+                        <p class="text-[11px] text-gray-400 mt-1">Uploading for someone else? Enter their @CreatorTag here—your admin badge will auto-credit you as the uploader.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Genre</label>
+                        <select id="inputGenre"
+                            class="w-full bg-arcade-card border border-arcade-border focus:border-arcade-neonCyan rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                            <option value="Arcade">Arcade</option>
+                            <option value="Action">Action</option>
+                            <option value="Puzzle">Puzzle</option>
+                            <option value="Platformer">Platformer</option>
+                            <option value="Shooter">Shooter</option>
+                            <option value="RPG">RPG</option>
+                            <option value="Multiplayer">Multiplayer</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Cover Image URL (Optional)</label>
+                        <input id="inputThumbnail" type="url" placeholder="https://... (auto-generates if blank)"
+                            class="w-full bg-arcade-card border border-arcade-border focus:border-arcade-neonCyan rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">Short Description *</label>
+                    <textarea id="inputDescription" rows="2" required placeholder="What is the goal of the game? Any controls we should know?"
+                        class="w-full bg-arcade-card border border-arcade-border focus:border-arcade-neonCyan rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none"></textarea>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-arcade-bg/80 border border-arcade-border space-y-3">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300">Game Launch Type *</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="modeUrlBtn" onclick="setPlayMode('url')"
+                            class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-arcade-neonCyan/20 border-arcade-neonCyan text-arcade-neonCyan">
+                            <i class="fa-solid fa-link"></i>
+                            <span>External URL / Web Embed</span>
+                        </button>
+                        <button type="button" id="modeCodeBtn" onclick="setPlayMode('code')"
+                            class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-arcade-card border-arcade-border text-gray-400 hover:text-white">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Raw HTML / JS Code</span>
+                        </button>
+                    </div>
+
+                    <div id="urlInputContainer">
+                        <label class="block text-xs text-gray-400 mb-1">Game URL or Repo Path (itch.io, Scratch, GitHub Pages, or ./folder/)</label>
+                        <input id="inputUrl" type="text" placeholder="https://... or ./my-game/"
+                            class="w-full bg-arcade-card border border-arcade-border focus:border-arcade-neonCyan rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+                    </div>
+
+                    <div id="codeInputContainer" class="hidden">
+                        <label class="block text-xs text-gray-400 mb-1">Paste complete HTML/CSS/JS game code</label>
+                        <textarea id="inputCode" rows="5" placeholder="<!DOCTYPE html><html>...</html>"
+                            class="w-full font-mono text-xs bg-arcade-card border border-arcade-border focus:border-arcade-neonCyan rounded-xl p-3 text-emerald-300 focus:outline-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input id="inputFeatured" type="checkbox" class="w-4 h-4 rounded accent-cyan-400" />
+                        <span class="text-sm text-gray-300 font-medium">Spotlight as Featured Hero Game</span>
+                    </label>
+
+                    <button type="button" id="deleteGameBtn" onclick="deleteCurrentGame()"
+                        class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/30 text-xs font-bold transition">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Delete Game
+                    </button>
+                </div>
+
+                <div class="pt-3 border-t border-arcade-border flex items-center justify-end gap-3">
+                    <button type="button" onclick="closeGameModal()"
+                        class="px-4 py-2.5 rounded-xl bg-arcade-card hover:bg-arcade-border text-gray-300 text-sm font-semibold transition">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-arcade-neonCyan to-blue-500 text-slate-950 font-bold text-sm hover:brightness-110 transition shadow-lg shadow-arcade-neonCyan/20">
+                        Save to GamesCon
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="backupModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-arcade-surface border border-arcade-border rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-arcade-card border-b border-arcade-border flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white">Backup & Share Game Library</h3>
+                <button onclick="closeBackupModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-arcade-border transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    Export your game list as JSON to send to your friend, or paste their JSON code below to merge their games into your GamesCon catalog!
+                </p>
+
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-arcade-neonCyan">Export Current Catalog</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="copyExportJson()" class="px-3 py-1 rounded-lg bg-arcade-card hover:bg-arcade-border text-xs font-semibold text-white border border-arcade-border transition">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy JSON
+                            </button>
+                            <button onclick="downloadGamesJson()" class="px-3 py-1 rounded-lg bg-arcade-neonCyan/20 hover:bg-arcade-neonCyan/30 text-xs font-semibold text-arcade-neonCyan border border-arcade-neonCyan/40 transition">
+                                <i class="fa-solid fa-download mr-1"></i> Download .json
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="exportJsonArea" rows="4" readonly
+                        class="w-full font-mono text-xs bg-arcade-bg border border-arcade-border rounded-xl p-3 text-gray-300 focus:outline-none"></textarea>
+                </div>
+
+                <div class="space-y-2 pt-2 border-t border-arcade-border">
+                    <span class="text-xs font-bold uppercase tracking-wider text-arcade-neonPurple">Import / Merge Friend's Games</span>
+                    <textarea id="importJsonArea" rows="3" placeholder="Paste JSON array here..."
+                        class="w-full font-mono text-xs bg-arcade-bg border border-arcade-border focus:border-arcade-neonPurple rounded-xl p-3 text-white focus:outline-none"></textarea>
+                    <div class="flex items-center justify-between pt-1">
+                        <button onclick="resetToDefaultGames()" class="text-xs text-gray-500 hover:text-rose-400 transition">
+                            Clear All Saved Games
+                        </button>
+                        <button onclick="importGamesJson()" class="px-4 py-2 rounded-xl bg-arcade-neonPurple hover:bg-purple-500 text-white text-xs font-bold transition">
+                            Import & Merge Games
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminAuthModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-arcade-surface border border-arcade-border rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-arcade-card border-b border-arcade-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-arcade-neonPurple/20 border border-arcade-neonPurple/40 flex items-center justify-center text-arcade-neonPurple">
+                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white">Admin Password Center</h3>
+                </div>
+                <button onclick="closeAdminAuthModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-arcade-border transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                    Adding or editing games on <span class="text-white font-semibold">GamesCon</span> is restricted to verified admins (<span class="text-arcade-neonPurple font-semibold">@chadmin</span> / <span class="text-arcade-neonPurple font-semibold">@suadmin</span>). Enter the active 15-day passcode to continue.
+                </p>
+
+                <form id="adminPasswordForm" class="space-y-3">
+                    <div>
+                        <label for="adminPasswordInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                            15-Day Cryptographic Admin Passcode
+                        </label>
+                        <input id="adminPasswordInput" type="password" required autocomplete="off" placeholder="Enter 16-char passcode (GC-XXXX-XXXX-XXXX)..."
+                            class="w-full bg-arcade-bg border border-arcade-border focus:border-arcade-neonPurple rounded-xl px-4 py-3 text-sm text-white tracking-wider font-mono focus:outline-none" />
+                    </div>
+
+                    <div id="adminLockoutBanner" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-3.5 py-2.5 text-xs text-rose-300 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-lock"></i>
+                        <span id="adminLockoutText">Too many failed attempts. Locked temporarily.</span>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 pt-1">
+                        <button id="adminVerifySubmitBtn" type="submit"
+                            class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-arcade-neonPurple to-indigo-500 text-white font-bold text-xs sm:text-sm hover:brightness-110 transition shadow-lg shadow-arcade-neonPurple/25 disabled:opacity-50 disabled:cursor-not-allowed">
+                            Verify & Enter
+                        </button>
+                        <button type="button" onclick="triggerDontKnowPassword()"
+                            class="py-2.5 px-4 rounded-xl bg-arcade-card hover:bg-arcade-border border border-arcade-border text-gray-300 hover:text-white font-semibold text-xs sm:text-sm transition">
+                            I Don't Know
+                        </button>
+                    </div>
+                </form>
+
+                <div id="adminAuthFeedback" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/30 p-4 space-y-2.5">
+                    <div class="flex items-start gap-2.5 text-amber-300">
+                        <i class="fa-solid fa-envelope-open-text mt-0.5"></i>
+                        <p id="adminAuthFeedbackMsg" class="text-xs leading-relaxed font-medium"></p>
+                    </div>
+                    <a id="visitorSubmitMailto" href="#"
+                        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Send Game to Owner's Email</span>
+                    </a>
+                </div>
+
+                <div class="pt-3 border-t border-arcade-border flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-400">
+                    <span id="cycleCountdownText">Auto-rotates every 15 days</span>
+                    <a href="#" onclick="prepareOwnerPasswordEmail(event)"
+                        class="text-arcade-neonCyan hover:underline font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>Email Current Code to Owner</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="accountModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-arcade-surface border border-arcade-border rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-arcade-card border-b border-arcade-border flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-arcade-neonPink/20 border border-arcade-neonPink/40 flex items-center justify-center text-arcade-neonPink">
+                        <i class="fa-solid fa-id-badge text-sm"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white">Creator Account</h3>
+                </div>
+                <button onclick="closeAccountModal()" class="p-2 rounded-xl text-gray-400 hover:text-white hover:bg-arcade-border transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <div id="activeAccountBanner" class="hidden bg-arcade-card border border-arcade-border rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">Signed In As</p>
+                        <div class="flex items-center gap-2 mt-0.5">
+                            <span id="signedInTagDisplay" class="font-display font-bold text-white text-sm truncate">@player</span>
+                            <span id="signedInRoleBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-arcade-neonCyan/15 text-arcade-neonCyan border border-arcade-neonCyan/30">Creator</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="signOutAccount()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-bold transition shrink-0">
+                        Sign Out
+                    </button>
+                </div>
+
+                <form id="accountForm" class="space-y-4">
+                    <div>
+                        <label for="creatorTagInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+                            Choose Your CreatorTag *
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-arcade-neonCyan font-bold text-sm">@</span>
+                            <input id="creatorTagInput" type="text" required minlength="2" maxlength="24" placeholder="Enter your CreatorTag..."
+                                class="w-full bg-arcade-bg border border-arcade-border focus:border-arcade-neonPink rounded-xl pl-8 pr-4 py-3 text-sm text-white font-semibold focus:outline-none" />
+                        </div>
+                        <p class="text-[11px] text-gray-400 mt-1.5 leading-relaxed">
+                            Create an account by entering your unique CreatorTag. Admin tags (<span class="text-arcade-neonPurple font-semibold">chadmin</span>, <span class="text-arcade-neonPurple font-semibold">suadmin</span>) require admin verification.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="creatorBioInput" class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-1.5">
+                            Creator Bio / Motto (Optional)
+                        </label>
+                        <input id="creatorBioInput" type="text" maxlength="80" placeholder="e.g., Making retro space shooters!"
+                            class="w-full bg-arcade-bg border border-arcade-border focus:border-arcade-neonPink rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none" />
+                    </div>
+
+                    <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-arcade-neonPink to-arcade-neonPurple text-white font-bold text-sm hover:brightness-110 transition shadow-lg shadow-arcade-neonPink/20">
+                        Create / Save Creator Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        const STARTER_GAMES = [];
+
+        const LOCAL_STORAGE_KEY = 'gamescon_arcade_catalog_v1';
+        const ACCOUNT_STORAGE_KEY = 'gamescon_creator_account_v1';
+        const COMMUNITY_STORAGE_KEY = 'gamescon_community_posts_v1';
+        const LOCKOUT_STORAGE_KEY = 'gamescon_admin_lockout_v1';
+        const ADMIN_CREATOR_TAGS = ['chadmin', 'suadmin'];
+        const OWNER_EMAIL = 'chabom199@fusdk12.net';
+        // Only the SHA-256 hash of the active passcode is stored in source code (never plaintext!)
+        const ACTIVE_CYCLE_HASH = '45303f8a6e22bc48cc5fbcd2138e04e325c42e88c2792c27a1d19465902975bc';
+        const ROTATION_PEPPER = 'GC::9f83c1a7-e4b2-49d0-91a6-7c8d3f2e1b09::VAULT';
+        const MAX_FAILED_ATTEMPTS = 3;
+        const BASE_LOCKOUT_MS = 60 * 1000;
+
+        const STARTER_COMMUNITY_POSTS = [
+            {
+                id: 'post-welcome-1',
+                author: 'chadmin',
+                topic: 'General',
+                text: 'Welcome to the GamesCon Creator Community! Drop what you are working on, ask for playtesters, or team up with other devs here.',
+                likes: ['suadmin'],
+                replies: [
+                    {
+                        id: 'reply-welcome-1',
+                        author: 'suadmin',
+                        text: 'Excited to see everyone’s upcoming arcade builds! Need your game uploaded? Send us your code anytime.',
+                        createdAt: Date.now() - 1800000
+                    }
+                ],
+                createdAt: Date.now() - 3600000
+            }
+        ];
+
+        function loadFromLocalStorage() {
+            try {
+                const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('Could not load games from localStorage:', e);
+            }
+            return [...STARTER_GAMES];
+        }
+
+        function loadAccountFromStorage() {
+            try {
+                const raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && parsed.tag) return parsed;
+                }
+            } catch (e) {
+                console.warn('Could not read account storage:', e);
+            }
+            return null;
+        }
+
+        function loadCommunityPosts() {
+            try {
+                const raw = localStorage.getItem(COMMUNITY_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {
+                console.warn('Could not load community posts:', e);
+            }
+            return [...STARTER_COMMUNITY_POSTS];
+        }
+
+        let games = loadFromLocalStorage();
+        let currentAccount = loadAccountFromStorage();
+        let communityPosts = loadCommunityPosts();
+        let activeCreatorFilter = 'All';
+        let activeGenreFilter = 'All';
+        let activeCommunityTopic = 'All';
+        let searchQuery = '';
+        let currentPlayMode = 'url';
+        let activePlayingGame = null;
+        let pendingEditGameId = null;
+        let pendingAuthAction = null;
+        let pendingAccountData = null;
+        let autoFitGameScale = true;
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(games));
+            } catch (e) {
+                console.warn('Could not save to localStorage:', e);
+            }
+        }
+
+        function saveCommunityPosts() {
+            try {
+                localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(communityPosts));
+            } catch (e) {
+                console.warn('Could not save community posts:', e);
+            }
+        }
+
+        function saveAccountToStorage(accountObj) {
+            currentAccount = accountObj;
+            try {
+                if (accountObj) {
+                    localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(accountObj));
+                } else {
+                    localStorage.removeItem(ACCOUNT_STORAGE_KEY);
+                }
+            } catch (e) {
+                console.warn('Could not save account:', e);
+            }
+            updateAccountHeaderUI();
+        }
+
+        function isAdminTag(tag) {
+            if (!tag) return false;
+            return ADMIN_CREATOR_TAGS.includes(tag.trim().toLowerCase());
+        }
+
+        function updateAccountHeaderUI() {
+            const label = document.getElementById('headerAccountLabel');
+            const btn = document.getElementById('accountHeaderBtn');
+            const composerTag = document.getElementById('communityComposerTag');
+            if (!label || !btn) return;
+
+            if (currentAccount && currentAccount.tag) {
+                const admin = isAdminTag(currentAccount.tag);
+                label.textContent = `@${currentAccount.tag}${admin ? ' (Admin)' : ''}`;
+                btn.className = admin
+                    ? 'px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-arcade-neonPurple/20 hover:bg-arcade-neonPurple/30 border border-arcade-neonPurple/50 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2'
+                    : 'px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-arcade-neonCyan/15 hover:bg-arcade-neonCyan/25 border border-arcade-neonCyan/40 text-arcade-neonCyan text-xs sm:text-sm font-bold transition flex items-center gap-2';
+                if (composerTag) {
+                    composerTag.innerHTML = `<i class="fa-solid fa-user-astronaut"></i> Posting as <span class="underline">@${escapeHtml(currentAccount.tag)}</span>`;
+                }
+            } else {
+                label.textContent = 'Create Account';
+                btn.className = 'px-3 py-2 sm:px-3.5 sm:py-2 rounded-xl bg-arcade-surface hover:bg-arcade-card border border-arcade-border text-gray-200 hover:text-white text-xs sm:text-sm font-semibold transition flex items-center gap-2';
+                if (composerTag) {
+                    composerTag.innerHTML = `<i class="fa-solid fa-user-astronaut"></i> <button type="button" onclick="openAccountModal()" class="underline hover:text-white">Create a @CreatorTag account</button> to post`;
+                }
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getFallbackCover(title, genre) {
+            const palette = {
+                'Arcade': '0e1326/00f0ff',
+                'Action': '1e1035/ec4899',
+                'Puzzle': '0b2530/38bdf8',
+                'Platformer': '16241b/10b981',
+                'Shooter': '241023/f43f5e',
+                'RPG': '1f1638/a855f7',
+                'Multiplayer': '101e36/60a5fa'
+            };
+            const colors = palette[genre] || '141b36/00f0ff';
+            return `https://placehold.co/800x450/${colors}?text=${encodeURIComponent(title || 'GamesCon')}`;
+        }
+
+        function renderHeroSpotlight() {
+            const hero = document.getElementById('heroSpotlight');
+            if (!hero) return;
+
+            const featuredGame = games.find(g => g.featured) || games[0];
+
+            if (!featuredGame) {
+                hero.innerHTML = `
+                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-5">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-arcade-neonCyan/15 border border-arcade-neonCyan/30 text-arcade-neonCyan text-xs font-extrabold uppercase tracking-wider">
+                                <i class="fa-solid fa-bolt"></i> Next-Gen Indie Arcade
+                            </div>
+                            <h1 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight tracking-tight">
+                                Play, Publish & Showcase Custom Games on <span class="bg-gradient-to-r from-arcade-neonCyan to-arcade-neonPurple bg-clip-text text-transparent">GamesCon</span>
+                            </h1>
+                            <p class="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
+                                Built for indie developers and friends. Claim your <span class="text-arcade-neonPink font-semibold">@CreatorTag</span>, launch web builds in Theater Mode, and grow your arcade library.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-1">
+                                <button onclick="openGameModal()"
+                                    class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-arcade-neonCyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-arcade-neonCyan/25 transition flex items-center gap-2.5">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>Submit New Game</span>
+                                </button>
+                                <button onclick="openAccountModal()"
+                                    class="px-5 py-3.5 rounded-2xl bg-arcade-card hover:bg-arcade-border border border-arcade-border text-white font-bold text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-id-badge text-arcade-neonPink"></i>
+                                    <span>Create Account</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="rounded-2xl bg-arcade-bg/90 border border-arcade-border p-6 space-y-4">
+                                <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-gray-400">
+                                    <span>Platform Status</span>
+                                    <span class="text-emerald-400">Online</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div class="rounded-xl bg-arcade-surface border border-arcade-border p-4">
+                                        <p class="font-display font-black text-2xl text-white">${games.length}</p>
+                                        <p class="text-xs text-gray-400 mt-1">Published Games</p>
+                                    </div>
+                                    <div class="rounded-xl bg-arcade-surface border border-arcade-border p-4">
+                                        <p class="font-display font-black text-2xl text-arcade-neonPurple">2</p>
+                                        <p class="text-xs text-gray-400 mt-1">Verified Admins</p>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl bg-arcade-surface/70 border border-arcade-border/80 p-3.5 text-xs text-gray-300 flex items-center justify-between">
+                                    <span>Admin Tags:</span>
+                                    <span class="font-mono font-bold text-arcade-neonCyan">@chadmin • @suadmin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const admin = isAdminTag(featuredGame.creator);
+            const verifiedByHtml = featuredGame.uploadedBy && featuredGame.uploadedBy.toLowerCase() !== featuredGame.creator.toLowerCase()
+                ? `<span class="px-2.5 py-1 rounded-full bg-arcade-neonPurple/15 border border-arcade-neonPurple/35 text-arcade-neonPurple text-[11px] font-bold"><i class="fa-solid fa-shield-check mr-1"></i>Verified by @${escapeHtml(featuredGame.uploadedBy)}</span>`
+                : '';
+            const cover = escapeHtml(featuredGame.thumbnail || getFallbackCover(featuredGame.title, featuredGame.genre));
+
+            hero.innerHTML = `
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
+                                <i class="fa-solid fa-crown"></i> Featured Spotlight
+                            </span>
+                            <span class="px-3 py-1 rounded-full text-xs font-bold ${admin ? 'bg-arcade-neonPurple/20 text-arcade-neonPurple border border-arcade-neonPurple/40' : 'bg-arcade-neonCyan/15 text-arcade-neonCyan border border-arcade-neonCyan/30'}">
+                                @${escapeHtml(featuredGame.creator)}
+                            </span>
+                            ${verifiedByHtml}
+                            <span class="px-3 py-1 rounded-full bg-arcade-bg/80 border border-arcade-border text-gray-300 text-xs font-semibold">
+                                ${escapeHtml(featuredGame.genre)}
+                            </span>
+                        </div>
+                        <h1 class="font-display font-black text-3xl sm:text-5xl text-white leading-tight">
+                            ${escapeHtml(featuredGame.title)}
+                        </h1>
+                        <p class="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
+                            ${escapeHtml(featuredGame.description)}
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <button onclick="launchGame('${escapeHtml(featuredGame.id)}')"
+                                class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-arcade-neonCyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-arcade-neonCyan/30 transition transform active:scale-95 flex items-center gap-2.5">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Play Now</span>
+                            </button>
+                            <button onclick="openGameModal('${escapeHtml(featuredGame.id)}')"
+                                class="px-4 py-3.5 rounded-2xl bg-arcade-card hover:bg-arcade-border border border-arcade-border text-gray-200 hover:text-white text-sm font-semibold transition flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Edit Build</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div onclick="launchGame('${escapeHtml(featuredGame.id)}')" class="group relative rounded-2xl overflow-hidden border border-arcade-border cursor-pointer shadow-2xl aspect-video bg-arcade-bg">
+                            <img src="${cover}" alt="${escapeHtml(featuredGame.title)}"
+                                onerror="this.onerror=null;this.src='${getFallbackCover(featuredGame.title, featuredGame.genre)}';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+                                <div class="w-14 h-14 rounded-full bg-arcade-neonCyan text-slate-950 flex items-center justify-center text-xl shadow-xl">
+                                    <i class="fa-solid fa-play ml-0.5"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCreatorFilters() {
+            const container = document.getElementById('creatorFilterGroup');
+            if (!container) return;
+
+            const uniqueCreators = ['All', ...new Set(games.map(g => g.creator).filter(Boolean))];
+            if (!uniqueCreators.includes(activeCreatorFilter)) {
+                activeCreatorFilter = 'All';
+            }
+
+            container.innerHTML = uniqueCreators.map(creator => {
+                const isActive = activeCreatorFilter === creator;
+                const label = creator === 'All' ? 'All Creators' : `@${creator}`;
+                return `
+                    <button onclick="setCreatorFilter('${escapeHtml(creator)}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${isActive
+                            ? 'bg-arcade-neonCyan text-slate-950 shadow-sm'
+                            : 'text-gray-400 hover:text-white hover:bg-arcade-card'}">
+                        ${escapeHtml(label)}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderGenreFilters() {
+            const container = document.getElementById('genreFilterRow');
+            if (!container) return;
+
+            const genres = ['All', 'Arcade', 'Action', 'Puzzle', 'Platformer', 'Shooter', 'RPG', 'Multiplayer'];
+            container.innerHTML = genres.map(genre => {
+                const isActive = activeGenreFilter === genre;
+                return `
+                    <button onclick="setGenreFilter('${genre}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition ${isActive
+                            ? 'bg-arcade-neonPurple/20 border-arcade-neonPurple text-white'
+                            : 'bg-arcade-surface border-arcade-border text-gray-400 hover:text-white hover:border-gray-600'}">
+                        ${genre}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderGamesGrid() {
+            const grid = document.getElementById('gamesGrid');
+            const emptyState = document.getElementById('emptyState');
+            if (!grid || !emptyState) return;
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = games.filter(g => {
+                const matchCreator = activeCreatorFilter === 'All' || g.creator === activeCreatorFilter;
+                const matchGenre = activeGenreFilter === 'All' || g.genre === activeGenreFilter;
+                const matchQuery = !q ||
+                    g.title.toLowerCase().includes(q) ||
+                    g.creator.toLowerCase().includes(q) ||
+                    g.description.toLowerCase().includes(q);
+                return matchCreator && matchGenre && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(game => {
+                const admin = isAdminTag(game.creator);
+                const hasAdminVerifier = game.uploadedBy && game.uploadedBy.toLowerCase() !== game.creator.toLowerCase();
+                const cover = escapeHtml(game.thumbnail || getFallbackCover(game.title, game.genre));
+                return `
+                    <article class="game-card rounded-3xl bg-arcade-surface border border-arcade-border overflow-hidden flex flex-col">
+                        <div onclick="launchGame('${escapeHtml(game.id)}')" class="relative aspect-video bg-arcade-bg overflow-hidden cursor-pointer group">
+                            <img src="${cover}" alt="${escapeHtml(game.title)}"
+                                onerror="this.onerror=null;this.src='${getFallbackCover(game.title, game.genre)}';"
+                                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/10 text-[11px] font-bold text-white">
+                                    ${escapeHtml(game.genre)}
+                                </span>
+                                ${game.featured ? '<span class="px-2 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10px] font-black uppercase">Featured</span>' : ''}
+                            </div>
+                            <div class="absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                <span class="px-4 py-2 rounded-xl bg-arcade-neonCyan text-slate-950 font-extrabold text-xs shadow-lg flex items-center gap-1.5">
+                                    <i class="fa-solid fa-play"></i> Launch
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <span class="inline-flex items-center gap-1 text-xs font-bold truncate ${admin ? 'text-arcade-neonPurple' : 'text-arcade-neonCyan'}">
+                                            @${escapeHtml(game.creator)}
+                                            ${admin ? '<i class="fa-solid fa-circle-check text-[10px]" title="Verified Admin"></i>' : ''}
+                                        </span>
+                                        ${hasAdminVerifier ? `<span class="text-[10px] text-arcade-neonPurple/90 font-semibold shrink-0" title="Uploaded & Verified by @${escapeHtml(game.uploadedBy)}">• via @${escapeHtml(game.uploadedBy)}</span>` : ''}
+                                    </div>
+                                    <span class="text-[11px] text-gray-500 uppercase font-semibold shrink-0">
+                                        ${game.playMode === 'code' ? 'HTML5 Build' : 'Web Embed'}
+                                    </span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white line-clamp-1">
+                                    ${escapeHtml(game.title)}
+                                </h3>
+                                <p class="text-xs text-gray-400 line-clamp-2 leading-relaxed">
+                                    ${escapeHtml(game.description)}
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-arcade-border/70 flex items-center gap-2">
+                                <button onclick="launchGame('${escapeHtml(game.id)}')"
+                                    class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-arcade-neonCyan to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-slate-950 font-extrabold text-xs transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-play"></i>
+                                    <span>Play Game</span>
+                                </button>
+                                <button onclick="openGameModal('${escapeHtml(game.id)}')" title="Edit or Delete Game"
+                                    class="p-2.5 rounded-xl bg-arcade-card hover:bg-arcade-border border border-arcade-border text-gray-300 hover:text-white transition">
+                                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderCreatorsShowcase() {
+            const container = document.getElementById('creatorsShowcase');
+            if (!container) return;
+
+            const creatorMap = new Map();
+            ADMIN_CREATOR_TAGS.forEach(tag => {
+                creatorMap.set(tag, { tag, isAdmin: true, count: 0, bio: 'Official GamesCon Admin' });
+            });
+
+            if (currentAccount && currentAccount.tag) {
+                const key = currentAccount.tag.toLowerCase();
+                const existing = creatorMap.get(key);
+                creatorMap.set(key, {
+                    tag: currentAccount.tag,
+                    isAdmin: isAdminTag(currentAccount.tag),
+                    count: existing ? existing.count : 0,
+                    bio: currentAccount.bio || (isAdminTag(currentAccount.tag) ? 'Official GamesCon Admin' : 'Indie Creator')
+                });
+            }
+
+            games.forEach(g => {
+                if (!g.creator) return;
+                const key = g.creator.toLowerCase();
+                const existing = creatorMap.get(key);
+                if (existing) {
+                    existing.count += 1;
+                } else {
+                    creatorMap.set(key, {
+                        tag: g.creator,
+                        isAdmin: isAdminTag(g.creator),
+                        count: 1,
+                        bio: 'Community Developer'
+                    });
+                }
+            });
+
+            container.innerHTML = Array.from(creatorMap.values()).map(c => `
+                <div class="rounded-2xl bg-arcade-card/80 border border-arcade-border p-4 flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-display font-black text-sm shrink-0 ${c.isAdmin
+                        ? 'bg-arcade-neonPurple/20 text-arcade-neonPurple border border-arcade-neonPurple/40'
+                        : 'bg-arcade-neonCyan/15 text-arcade-neonCyan border border-arcade-neonCyan/30'}">
+                        ${escapeHtml(c.tag.slice(0, 2).toUpperCase())}
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-sm text-white truncate">@${escapeHtml(c.tag)}</span>
+                            ${c.isAdmin ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase bg-arcade-neonPurple/20 text-arcade-neonPurple">Admin</span>' : ''}
+                        </div>
+                        <p class="text-[11px] text-gray-400 truncate">${escapeHtml(c.bio)}</p>
+                        <p class="text-[11px] text-arcade-neonCyan font-semibold mt-0.5">${c.count} release${c.count === 1 ? '' : 's'}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function formatRelativeTime(ts) {
+            const diffSec = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+            if (diffSec < 60) return 'just now';
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin}m ago`;
+            const diffHr = Math.floor(diffMin / 60);
+            if (diffHr < 24) return `${diffHr}h ago`;
+            return `${Math.floor(diffHr / 24)}d ago`;
+        }
+
+        function renderCommunityTopicFilters() {
+            const container = document.getElementById('communityTopicFilters');
+            if (!container) return;
+            const topics = ['All', 'General', 'Dev Log', 'Collab', 'Feedback'];
+            container.innerHTML = topics.map(t => {
+                const active = activeCommunityTopic === t;
+                return `
+                    <button type="button" onclick="setCommunityTopic('${t}')"
+                        class="px-3 py-1 rounded-xl text-xs font-bold transition ${active
+                            ? 'bg-arcade-neonPurple text-white shadow-sm'
+                            : 'text-gray-400 hover:text-white hover:bg-arcade-card'}">
+                        ${t}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderCommunityFeed() {
+            const feed = document.getElementById('communityFeed');
+            if (!feed) return;
+
+            const filtered = communityPosts.filter(p => activeCommunityTopic === 'All' || p.topic === activeCommunityTopic);
+            if (filtered.length === 0) {
+                feed.innerHTML = `
+                    <div class="rounded-2xl bg-arcade-bg/70 border border-dashed border-arcade-border p-8 text-center text-xs sm:text-sm text-gray-400">
+                        No posts in <span class="text-white font-semibold">${escapeHtml(activeCommunityTopic)}</span> yet. Be the first creator to start the conversation!
+                    </div>
+                `;
+                return;
+            }
+
+            const currentTagLower = currentAccount && currentAccount.tag ? currentAccount.tag.toLowerCase() : '';
+            const currentIsAdmin = currentAccount && isAdminTag(currentAccount.tag);
+
+            feed.innerHTML = filtered.map(post => {
+                const authorIsAdmin = isAdminTag(post.author);
+                const likes = Array.isArray(post.likes) ? post.likes : [];
+                const likedByMe = currentTagLower && likes.some(t => t.toLowerCase() === currentTagLower);
+                const canDelete = currentIsAdmin || (currentTagLower && post.author.toLowerCase() === currentTagLower);
+                const replies = Array.isArray(post.replies) ? post.replies : [];
+
+                return `
+                    <div class="rounded-2xl bg-arcade-card/75 border border-arcade-border p-4 sm:p-5 space-y-3.5">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-9 h-9 rounded-xl flex items-center justify-center font-display font-black text-xs shrink-0 ${authorIsAdmin
+                                    ? 'bg-arcade-neonPurple/20 text-arcade-neonPurple border border-arcade-neonPurple/40'
+                                    : 'bg-arcade-neonCyan/15 text-arcade-neonCyan border border-arcade-neonCyan/30'}">
+                                    ${escapeHtml(post.author.slice(0, 2).toUpperCase())}
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <span class="font-bold text-sm ${authorIsAdmin ? 'text-arcade-neonPurple' : 'text-arcade-neonCyan'}">
+                                            @${escapeHtml(post.author)}
+                                        </span>
+                                        ${authorIsAdmin ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase bg-arcade-neonPurple/20 text-arcade-neonPurple">Admin</span>' : ''}
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-arcade-bg border border-arcade-border text-gray-300">
+                                            ${escapeHtml(post.topic || 'General')}
+                                        </span>
+                                        <span class="text-[11px] text-gray-500">• ${formatRelativeTime(post.createdAt)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            ${canDelete ? `
+                                <button type="button" onclick="deleteCommunityPost('${escapeHtml(post.id)}')" title="Delete Post"
+                                    class="p-1.5 rounded-lg text-gray-500 hover:text-rose-400 hover:bg-rose-500/10 transition">
+                                    <i class="fa-solid fa-trash-can text-xs"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <p class="text-sm text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(post.text)}</p>
+
+                        <div class="flex items-center gap-3 pt-1">
+                            <button type="button" onclick="toggleCommunityLike('${escapeHtml(post.id)}')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${likedByMe
+                                    ? 'bg-arcade-neonPink/20 border-arcade-neonPink/50 text-arcade-neonPink'
+                                    : 'bg-arcade-bg border-arcade-border text-gray-400 hover:text-white'}">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>${likes.length}</span>
+                            </button>
+                            <span class="text-xs text-gray-400 flex items-center gap-1.5">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <span>${replies.length} repl${replies.length === 1 ? 'y' : 'ies'}</span>
+                            </span>
+                        </div>
+
+                        <div class="pl-3 sm:pl-4 border-l-2 border-arcade-border space-y-2.5 pt-1">
+                            ${replies.map(r => {
+                                const rAdmin = isAdminTag(r.author);
+                                return `
+                                    <div class="rounded-xl bg-arcade-bg/80 border border-arcade-border/70 px-3.5 py-2.5 text-xs space-y-1">
+                                        <div class="flex items-center gap-1.5">
+                                            <span class="font-bold ${rAdmin ? 'text-arcade-neonPurple' : 'text-arcade-neonCyan'}">@${escapeHtml(r.author)}</span>
+                                            ${rAdmin ? '<span class="px-1 py-0.2 rounded text-[8px] font-extrabold uppercase bg-arcade-neonPurple/20 text-arcade-neonPurple">Admin</span>' : ''}
+                                            <span class="text-[10px] text-gray-500">• ${formatRelativeTime(r.createdAt)}</span>
+                                        </div>
+                                        <p class="text-gray-300 leading-relaxed">${escapeHtml(r.text)}</p>
+                                    </div>
+                                `;
+                            }).join('')}
+
+                            <form onsubmit="submitCommunityReply(event, '${escapeHtml(post.id)}')" class="flex items-center gap-2 pt-1">
+                                <input id="replyInput-${escapeHtml(post.id)}" type="text" maxlength="200" placeholder="Reply to @${escapeHtml(post.author)}..."
+                                    class="flex-1 bg-arcade-bg border border-arcade-border focus:border-arcade-neonCyan rounded-xl px-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none" />
+                                <button type="submit" class="px-3 py-1.5 rounded-xl bg-arcade-surface hover:bg-arcade-border border border-arcade-border text-xs font-bold text-arcade-neonCyan transition">
+                                    Reply
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.setCommunityTopic = function(topic) {
+            activeCommunityTopic = topic;
+            renderCommunityTopicFilters();
+            renderCommunityFeed();
+        };
+
+        window.toggleCommunityLike = function(postId) {
+            if (!currentAccount || !currentAccount.tag) {
+                openAccountModal();
+                showToast('Create a @CreatorTag account to react to posts!', 'info');
+                return;
+            }
+            const post = communityPosts.find(p => p.id === postId);
+            if (!post) return;
+            if (!Array.isArray(post.likes)) post.likes = [];
+            const idx = post.likes.findIndex(t => t.toLowerCase() === currentAccount.tag.toLowerCase());
+            if (idx > -1) {
+                post.likes.splice(idx, 1);
+            } else {
+                post.likes.push(currentAccount.tag);
+            }
+            saveCommunityPosts();
+            renderCommunityFeed();
+        };
+
+        window.submitCommunityReply = function(e, postId) {
+            e.preventDefault();
+            if (!currentAccount || !currentAccount.tag) {
+                openAccountModal();
+                showToast('Sign in with your @CreatorTag to reply!', 'info');
+                return;
+            }
+            const input = document.getElementById(`replyInput-${postId}`);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const post = communityPosts.find(p => p.id === postId);
+            if (!post) return;
+            if (!Array.isArray(post.replies)) post.replies = [];
+            post.replies.push({
+                id: 'reply-' + Date.now(),
+                author: currentAccount.tag,
+                text,
+                createdAt: Date.now()
+            });
+            saveCommunityPosts();
+            renderCommunityFeed();
+            showToast('Reply posted!', 'success');
+        };
+
+        window.deleteCommunityPost = function(postId) {
+            communityPosts = communityPosts.filter(p => p.id !== postId);
+            saveCommunityPosts();
+            renderCommunityFeed();
+            showToast('Post removed.', 'info');
+        };
+
+        const communityPostFormEl = document.getElementById('communityPostForm');
+        if (communityPostFormEl) {
+            communityPostFormEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!currentAccount || !currentAccount.tag) {
+                    openAccountModal();
+                    showToast('Create your @CreatorTag account first to post in Community!', 'info');
+                    return;
+                }
+                const msgInput = document.getElementById('communityMessageInput');
+                const topicSelect = document.getElementById('communityTopicSelect');
+                const text = msgInput ? msgInput.value.trim() : '';
+                if (!text) return;
+
+                communityPosts.unshift({
+                    id: 'post-' + Date.now(),
+                    author: currentAccount.tag,
+                    topic: topicSelect ? topicSelect.value : 'General',
+                    text,
+                    likes: [],
+                    replies: [],
+                    createdAt: Date.now()
+                });
+                if (msgInput) msgInput.value = '';
+                saveCommunityPosts();
+                renderCommunityFeed();
+                showToast('Posted to Creator Community!', 'success');
+            });
+        }
+
+        window.setCreatorFilter = function(creator) {
+            activeCreatorFilter = creator;
+            renderCreatorFilters();
+            renderGamesGrid();
+        };
+
+        window.setGenreFilter = function(genre) {
+            activeGenreFilter = genre;
+            renderGenreFilters();
+            renderGamesGrid();
+        };
+
+        const searchInputEl = document.getElementById('searchInput');
+        if (searchInputEl) {
+            searchInputEl.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderGamesGrid();
+            });
+        }
+
+        window.launchGame = function(gameId) {
+            const game = games.find(g => g.id === gameId);
+            if (!game) return;
+            activePlayingGame = game;
+
+            document.getElementById('playModalTitle').textContent = game.title;
+            document.getElementById('playModalCreatorBadge').textContent = `@${game.creator}`;
+            document.getElementById('playModalDesc').textContent = game.description;
+
+            const iframe = document.getElementById('gameIframe');
+            const extLink = document.getElementById('playModalExternalLink');
+
+            if (game.playMode === 'code' && game.code) {
+                iframe.removeAttribute('src');
+                iframe.srcdoc = game.code;
+                extLink.classList.add('hidden');
+            } else {
+                iframe.removeAttribute('srcdoc');
+                iframe.src = game.url || 'about:blank';
+                if (game.url) {
+                    extLink.href = game.url;
+                    extLink.classList.remove('hidden');
+                } else {
+                    extLink.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('playModal').classList.remove('hidden');
+            applyGameViewportScale();
+        };
+
+        window.closePlayModal = function() {
+            const iframe = document.getElementById('gameIframe');
+            if (iframe) {
+                iframe.src = 'about:blank';
+                iframe.removeAttribute('srcdoc');
+            }
+            activePlayingGame = null;
+            document.getElementById('playModal').classList.add('hidden');
+        };
+
+        window.toggleFullscreenPlayer = function() {
+            const container = document.getElementById('gameViewportContainer');
+            if (!container) return;
+            if (!document.fullscreenElement) {
+                container.requestFullscreen().catch(() => {});
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
+        };
+
+        function applyGameViewportScale() {
+            const container = document.getElementById('gameViewportContainer');
+            const iframe = document.getElementById('gameIframe');
+            if (!container || !iframe) return;
+
+            if (!autoFitGameScale) {
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.transform = 'none';
+                return;
+            }
+
+            const cw = container.clientWidth;
+            const ch = container.clientHeight;
+            if (!cw || !ch) return;
+
+            const virtualW = 1280;
+            const virtualH = 720;
+            const scale = Math.min(cw / virtualW, ch / virtualH, 1);
+
+            if (scale < 1) {
+                iframe.style.width = `${virtualW}px`;
+                iframe.style.height = `${virtualH}px`;
+                iframe.style.transform = `scale(${scale})`;
+            } else {
+                iframe.style.width = '100%';
+                iframe.style.height = '100%';
+                iframe.style.transform = 'none';
+            }
+        }
+
+        window.toggleGameScaleMode = function() {
+            autoFitGameScale = !autoFitGameScale;
+            const btn = document.getElementById('toggleFitBtn');
+            if (btn) {
+                btn.textContent = autoFitGameScale ? 'Scale: Auto-Fit' : 'Scale: 100% Native';
+            }
+            applyGameViewportScale();
+        };
+
+        window.setPlayMode = function(mode) {
+            currentPlayMode = mode;
+            const urlBtn = document.getElementById('modeUrlBtn');
+            const codeBtn = document.getElementById('modeCodeBtn');
+            const urlBox = document.getElementById('urlInputContainer');
+            const codeBox = document.getElementById('codeInputContainer');
+
+            if (mode === 'url') {
+                urlBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-arcade-neonCyan/20 border-arcade-neonCyan text-arcade-neonCyan';
+                codeBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-arcade-card border-arcade-border text-gray-400 hover:text-white';
+                urlBox.classList.remove('hidden');
+                codeBox.classList.add('hidden');
+            } else {
+                codeBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-arcade-neonCyan/20 border-arcade-neonCyan text-arcade-neonCyan';
+                urlBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-2 bg-arcade-card border-arcade-border text-gray-400 hover:text-white';
+                codeBox.classList.remove('hidden');
+                urlBox.classList.add('hidden');
+            }
+        };
+
+        window.openAccountModal = function() {
+            const banner = document.getElementById('activeAccountBanner');
+            const tagInput = document.getElementById('creatorTagInput');
+            const bioInput = document.getElementById('creatorBioInput');
+
+            if (currentAccount && currentAccount.tag) {
+                const admin = isAdminTag(currentAccount.tag);
+                document.getElementById('signedInTagDisplay').textContent = `@${currentAccount.tag}`;
+                const roleBadge = document.getElementById('signedInRoleBadge');
+                roleBadge.textContent = admin ? 'Admin Tag' : 'Creator';
+                roleBadge.className = admin
+                    ? 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-arcade-neonPurple/20 text-arcade-neonPurple border border-arcade-neonPurple/40'
+                    : 'px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-arcade-neonCyan/15 text-arcade-neonCyan border border-arcade-neonCyan/30';
+                banner.classList.remove('hidden');
+                tagInput.value = currentAccount.tag;
+                bioInput.value = currentAccount.bio || '';
+            } else {
+                banner.classList.add('hidden');
+                tagInput.value = '';
+                bioInput.value = '';
+            }
+
+            document.getElementById('accountModal').classList.remove('hidden');
+        };
+
+        window.closeAccountModal = function() {
+            document.getElementById('accountModal').classList.add('hidden');
+        };
+
+        window.signOutAccount = function() {
+            saveAccountToStorage(null);
+            renderCreatorsShowcase();
+            closeAccountModal();
+            showToast('Signed out of Creator Account.', 'info');
+        };
+
+        const accountFormEl = document.getElementById('accountForm');
+        if (accountFormEl) {
+            accountFormEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const rawTag = document.getElementById('creatorTagInput').value.trim().replace(/^@+/, '');
+                const bio = document.getElementById('creatorBioInput').value.trim();
+
+                if (!rawTag) {
+                    showToast('Please enter your CreatorTag.', 'error');
+                    return;
+                }
+
+                if (isAdminTag(rawTag)) {
+                    pendingAuthAction = 'claimAdminAccount';
+                    pendingAccountData = {
+                        tag: rawTag.toLowerCase(),
+                        bio,
+                        isAdmin: true,
+                        createdAt: Date.now()
+                    };
+                    closeAccountModal();
+                    updateAdminCycleUI();
+                    const pwdInput = document.getElementById('adminPasswordInput');
+                    const pwdFeedback = document.getElementById('adminAuthFeedback');
+                    const pwdModal = document.getElementById('adminAuthModal');
+                    if (pwdInput) pwdInput.value = '';
+                    if (pwdFeedback) pwdFeedback.classList.add('hidden');
+                    if (pwdModal) pwdModal.classList.remove('hidden');
+                    showToast(`"${rawTag.toLowerCase()}" is a protected Admin tag. Enter the passcode to verify!`, 'info');
+                    return;
+                }
+
+                saveAccountToStorage({
+                    tag: rawTag,
+                    bio,
+                    isAdmin: false,
+                    createdAt: Date.now()
+                });
+                renderCreatorsShowcase();
+                closeAccountModal();
+                showToast(`Account created for @${rawTag}!`, 'success');
+            });
+        }
+
+        const adminPasswordFormEl = document.getElementById('adminPasswordForm');
+        if (adminPasswordFormEl) {
+            adminPasswordFormEl.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const lockState = getAdminLockoutState();
+                if (lockState.lockedUntil > Date.now()) {
+                    updateAdminLockoutUI();
+                    showToast('Security lockout active. Please wait before trying again.', 'error');
+                    return;
+                }
+
+                const entered = document.getElementById('adminPasswordInput').value.trim().toUpperCase();
+                const isValid = await verifyAdminPasscode(entered);
+
+                if (isValid) {
+                    clearAdminLockoutState();
+                    closeAdminAuthModal();
+                    if (pendingAuthAction === 'claimAdminAccount' && pendingAccountData) {
+                        saveAccountToStorage(pendingAccountData);
+                        const claimedTag = pendingAccountData.tag;
+                        pendingAuthAction = null;
+                        pendingAccountData = null;
+                        renderCreatorsShowcase();
+                        showToast(`Admin account @${claimedTag} verified & activated!`, 'success');
+                        return;
+                    }
+                    pendingAuthAction = null;
+                    showToast('Admin access granted!', 'success');
+                    openGameModalDirect(pendingEditGameId);
+                } else {
+                    const updatedLock = recordFailedAdminAttempt();
+                    updateAdminLockoutUI();
+                    const feedback = document.getElementById('adminAuthFeedback');
+                    const msg = document.getElementById('adminAuthFeedbackMsg');
+                    const mailLink = document.getElementById('visitorSubmitMailto');
+                    const attemptsLeft = Math.max(0, MAX_FAILED_ATTEMPTS - (updatedLock.attempts % MAX_FAILED_ATTEMPTS));
+                    if (feedback && msg) {
+                        msg.innerHTML = `Incorrect admin passcode${updatedLock.lockedUntil > Date.now() ? ' — security lockout triggered' : ` (${attemptsLeft} attempt${attemptsLeft === 1 ? '' : 's'} left before lockout)`}. Want your game featured on GamesCon? Send your game link and CreatorTag to <span class="underline text-amber-300">${OWNER_EMAIL}</span>!`;
+                        feedback.classList.remove('hidden');
+                    }
+                    if (mailLink) {
+                        const subject = encodeURIComponent('GamesCon Game Submission Request');
+                        const body = encodeURIComponent(`Hi GamesCon Admin,\n\nPlease add my game to GamesCon!\n\nCreatorTag: ${currentAccount ? '@' + currentAccount.tag : ''}\nGame Title: \nGame URL: \nDescription: `);
+                        mailLink.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+                    }
+                    showToast('Incorrect passcode!', 'error');
+                }
+            });
+        }
+
+        function openGameModalDirect(gameId = null) {
+            const modal = document.getElementById('gameFormModal');
+            const formTitle = document.getElementById('formModalTitle');
+            const deleteBtn = document.getElementById('deleteGameBtn');
+            const editIdInput = document.getElementById('editGameId');
+
+            if (gameId) {
+                const game = games.find(g => g.id === gameId);
+                if (!game) return;
+                formTitle.textContent = `Edit: ${game.title}`;
+                editIdInput.value = game.id;
+                document.getElementById('inputTitle').value = game.title;
+                document.getElementById('inputCreator').value = game.creator;
+                document.getElementById('inputGenre').value = game.genre;
+                document.getElementById('inputThumbnail').value = game.thumbnail || '';
+                document.getElementById('inputDescription').value = game.description;
+                document.getElementById('inputFeatured').checked = Boolean(game.featured);
+                setPlayMode(game.playMode === 'code' ? 'code' : 'url');
+                document.getElementById('inputUrl').value = game.url || '';
+                document.getElementById('inputCode').value = game.code || '';
+                deleteBtn.classList.remove('hidden');
+            } else {
+                formTitle.textContent = 'Add New Game';
+                editIdInput.value = '';
+                document.getElementById('inputTitle').value = '';
+                document.getElementById('inputCreator').value = currentAccount && currentAccount.tag ? currentAccount.tag : '';
+                document.getElementById('inputGenre').value = 'Arcade';
+                document.getElementById('inputThumbnail').value = '';
+                document.getElementById('inputDescription').value = '';
+                document.getElementById('inputFeatured').checked = games.length === 0;
+                setPlayMode('url');
+                document.getElementById('inputUrl').value = '';
+                document.getElementById('inputCode').value = '';
+                deleteBtn.classList.add('hidden');
+            }
+
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        window.closeGameModal = function() {
+            const modal = document.getElementById('gameFormModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.openGameModal = function(gameId = null) {
+            if (!currentAccount || !currentAccount.tag) {
+                openAccountModal();
+                showToast('Please create your Creator Account & CreatorTag first!', 'info');
+                return;
+            }
+            pendingAuthAction = 'openGameForm';
+            pendingEditGameId = gameId;
+
+            updateAdminCycleUI();
+            updateAdminLockoutUI();
+            const pwdInput = document.getElementById('adminPasswordInput');
+            const pwdFeedback = document.getElementById('adminAuthFeedback');
+            const pwdModal = document.getElementById('adminAuthModal');
+            if (pwdInput) pwdInput.value = '';
+            if (pwdFeedback) pwdFeedback.classList.add('hidden');
+            if (pwdModal) pwdModal.classList.remove('hidden');
+        };
+
+        const gameFormEl = document.getElementById('gameForm');
+        if (gameFormEl) {
+            gameFormEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                try {
+                    const id = document.getElementById('editGameId').value || 'game-' + Date.now();
+                    const title = document.getElementById('inputTitle').value.trim();
+                    const creator = document.getElementById('inputCreator').value.trim().replace(/^@+/, '');
+                    const genre = document.getElementById('inputGenre').value;
+                    const thumbnail = document.getElementById('inputThumbnail').value.trim();
+                    const description = document.getElementById('inputDescription').value.trim();
+                    const featured = document.getElementById('inputFeatured').checked;
+                    let url = document.getElementById('inputUrl').value.trim();
+                    const code = document.getElementById('inputCode').value.trim();
+
+                    if (!title) {
+                        showToast('Please enter a Game Title.', 'error');
+                        return;
+                    }
+                    if (!creator) {
+                        showToast('Please enter a CreatorTag.', 'error');
+                        return;
+                    }
+                    if (!description) {
+                        showToast('Please enter a short description.', 'error');
+                        return;
+                    }
+
+                    if (currentPlayMode === 'url') {
+                        if (!url) {
+                            showToast('Please enter a valid Game URL or folder path.', 'error');
+                            return;
+                        }
+                        if (!/^https?:\/\//i.test(url) && !url.startsWith('./') && !url.startsWith('/') && !url.startsWith('data:')) {
+                            url = 'https://' + url;
+                        }
+                    } else {
+                        if (!code) {
+                            showToast('Please paste your HTML / JS game code.', 'error');
+                            return;
+                        }
+                    }
+
+                    if (featured) {
+                        games.forEach(g => { g.featured = false; });
+                    }
+
+                    const existingIndex = games.findIndex(g => g.id === id);
+                    const uploaderTag = currentAccount && currentAccount.tag ? currentAccount.tag : '';
+                    const gameObj = {
+                        id,
+                        title,
+                        creator,
+                        uploadedBy: existingIndex > -1 ? (games[existingIndex].uploadedBy || uploaderTag) : uploaderTag,
+                        genre,
+                        thumbnail: thumbnail || getFallbackCover(title, genre),
+                        description,
+                        featured,
+                        playMode: currentPlayMode,
+                        url: currentPlayMode === 'url' ? url : '',
+                        code: currentPlayMode === 'code' ? code : '',
+                        updatedAt: Date.now()
+                    };
+
+                    if (existingIndex > -1) {
+                        games[existingIndex] = gameObj;
+                        showToast(`Updated "${title}"!`, 'success');
+                    } else {
+                        games.unshift(gameObj);
+                        showToast(`Added "${title}" to GamesCon!`, 'success');
+                    }
+
+                    saveToLocalStorage();
+                    renderAll();
+                    closeGameModal();
+                } catch (err) {
+                    console.error('Error saving game:', err);
+                    showToast('Could not save game: ' + (err.message || 'Unknown error'), 'error');
+                }
+            });
+        }
+
+        window.deleteCurrentGame = function() {
+            const id = document.getElementById('editGameId').value;
+            if (!id) return;
+            const target = games.find(g => g.id === id);
+            games = games.filter(g => g.id !== id);
+            saveToLocalStorage();
+            renderAll();
+            closeGameModal();
+            showToast(`Deleted "${target ? target.title : 'game'}".`, 'info');
+        };
+
+        window.openBackupModal = function() {
+            document.getElementById('exportJsonArea').value = JSON.stringify(games, null, 2);
+            document.getElementById('backupModal').classList.remove('hidden');
+        };
+
+        window.closeBackupModal = function() {
+            document.getElementById('backupModal').classList.add('hidden');
+        };
+
+        window.copyExportJson = function() {
+            const area = document.getElementById('exportJsonArea');
+            area.select();
+            area.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Copied catalog JSON to clipboard!', 'success');
+            } catch (err) {
+                showToast('Unable to copy automatically. Please select and copy manually.', 'error');
+            }
+        };
+
+        window.downloadGamesJson = function() {
+            const blob = new Blob([JSON.stringify(games, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `gamescon-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Downloaded JSON backup!', 'success');
+        };
+
+        window.importGamesJson = function() {
+            const raw = document.getElementById('importJsonArea').value.trim();
+            if (!raw) {
+                showToast('Paste a valid JSON array first.', 'error');
+                return;
+            }
+            try {
+                const imported = JSON.parse(raw);
+                if (!Array.isArray(imported)) throw new Error('JSON must be an array of games.');
+
+                let addedCount = 0;
+                imported.forEach(item => {
+                    if (item && item.title) {
+                        const newGame = {
+                            id: item.id || 'game-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                            title: String(item.title),
+                            creator: String(item.creator || 'chadmin'),
+                            genre: String(item.genre || 'Arcade'),
+                            thumbnail: item.thumbnail || getFallbackCover(item.title, item.genre || 'Arcade'),
+                            description: String(item.description || 'Imported community build.'),
+                            featured: Boolean(item.featured),
+                            playMode: item.playMode === 'code' ? 'code' : 'url',
+                            url: item.url || '',
+                            code: item.code || '',
+                            updatedAt: Date.now()
+                        };
+                        const idx = games.findIndex(g => g.id === newGame.id);
+                        if (idx > -1) {
+                            games[idx] = newGame;
+                        } else {
+                            games.push(newGame);
+                        }
+                        addedCount++;
+                    }
+                });
+
+                saveToLocalStorage();
+                renderAll();
+                document.getElementById('importJsonArea').value = '';
+                closeBackupModal();
+                showToast(`Imported ${addedCount} game(s)!`, 'success');
+            } catch (err) {
+                showToast('Invalid JSON format: ' + err.message, 'error');
+            }
+        };
+
+        window.resetToDefaultGames = function() {
+            games = [...STARTER_GAMES];
+            saveToLocalStorage();
+            renderAll();
+            closeBackupModal();
+            showToast('Catalog reset to starter list.', 'info');
+        };
+
+        window.closeAdminAuthModal = function() {
+            const modal = document.getElementById('adminAuthModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.triggerDontKnowPassword = function() {
+            const feedback = document.getElementById('adminAuthFeedback');
+            const msg = document.getElementById('adminAuthFeedbackMsg');
+            const mailLink = document.getElementById('visitorSubmitMailto');
+            if (feedback && msg) {
+                msg.innerHTML = `No problem! Only verified admins can publish directly. Email your game title, link, and CreatorTag to <span class="underline text-amber-300">${OWNER_EMAIL}</span> to get it added!`;
+                feedback.classList.remove('hidden');
+            }
+            if (mailLink) {
+                const subject = encodeURIComponent('GamesCon Game Submission Request');
+                const body = encodeURIComponent(`Hi GamesCon Admin,\n\nI would like to submit a game to GamesCon!\n\nCreatorTag: ${currentAccount ? '@' + currentAccount.tag : ''}\nGame Title: \nGame URL: \nDescription: `);
+                mailLink.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+            }
+        };
+
+        window.prepareOwnerPasswordEmail = function(e) {
+            if (e) e.preventDefault();
+            const { cycleIndex, daysLeft } = getFifteenDayCycleInfo();
+            const subject = encodeURIComponent(`GamesCon 15-Day Admin Passcode (Cycle #${cycleIndex})`);
+            const body = encodeURIComponent(`GamesCon Security Notice\nCycle: #${cycleIndex} (${daysLeft} day(s) remaining)\n\nFor your security, the cryptographic passcode is never embedded in plaintext inside the public website.\nCheck your saved GamesCon Vault note for Cycle #${cycleIndex}'s 16-character passcode.`);
+            const link = document.createElement('a');
+            link.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+            link.click();
+        };
+
+        async function sha256Hex(text) {
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(hashBuffer))
+                .map(b => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+
+        function getFifteenDayCycleInfo() {
+            const FIFTEEN_DAYS_MS = 15 * 24 * 60 * 60 * 1000;
+            const ANCHOR_START_MS = Date.UTC(2026, 11, 1);
+            const now = Date.now();
+            const elapsed = Math.max(0, now - ANCHOR_START_MS);
+            const cycleIndex = Math.floor(elapsed / FIFTEEN_DAYS_MS);
+            const nextRotationMs = ANCHOR_START_MS + (cycleIndex + 1) * FIFTEEN_DAYS_MS;
+            const daysLeft = Math.max(1, Math.ceil((nextRotationMs - now) / (24 * 60 * 60 * 1000)));
+            return { cycleIndex, daysLeft };
+        }
+
+        async function verifyAdminPasscode(candidate) {
+            if (!candidate) return false;
+            const { cycleIndex } = getFifteenDayCycleInfo();
+            const normalized = candidate.trim().toUpperCase();
+            const candidateHash = await sha256Hex(`${ROTATION_PEPPER}::${cycleIndex}::${normalized}`);
+            if (cycleIndex === 0) {
+                return candidateHash === ACTIVE_CYCLE_HASH;
+            }
+            const derivedHex = await sha256Hex(`${ROTATION_PEPPER}::ROTATE::${cycleIndex}`);
+            const expectedCode = `GC-${derivedHex.slice(0, 4).toUpperCase()}-${derivedHex.slice(4, 8).toUpperCase()}-${derivedHex.slice(8, 12).toUpperCase()}`;
+            const expectedHash = await sha256Hex(`${ROTATION_PEPPER}::${cycleIndex}::${expectedCode}`);
+            return candidateHash === expectedHash;
+        }
+
+        function getAdminLockoutState() {
+            try {
+                const raw = localStorage.getItem(LOCKOUT_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        attempts: Number(parsed.attempts) || 0,
+                        lockedUntil: Number(parsed.lockedUntil) || 0
+                    };
+                }
+            } catch (e) {}
+            return { attempts: 0, lockedUntil: 0 };
+        }
+
+        function recordFailedAdminAttempt() {
+            const state = getAdminLockoutState();
+            state.attempts += 1;
+            if (state.attempts >= MAX_FAILED_ATTEMPTS) {
+                const multiplier = Math.pow(2, state.attempts - MAX_FAILED_ATTEMPTS);
+                state.lockedUntil = Date.now() + BASE_LOCKOUT_MS * multiplier;
+            }
+            try {
+                localStorage.setItem(LOCKOUT_STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            return state;
+        }
+
+        function clearAdminLockoutState() {
+            try {
+                localStorage.removeItem(LOCKOUT_STORAGE_KEY);
+            } catch (e) {}
+            updateAdminLockoutUI();
+        }
+
+        let lockoutTimerInterval = null;
+        function updateAdminLockoutUI() {
+            const banner = document.getElementById('adminLockoutBanner');
+            const text = document.getElementById('adminLockoutText');
+            const submitBtn = document.getElementById('adminVerifySubmitBtn');
+            const input = document.getElementById('adminPasswordInput');
+            if (!banner || !text || !submitBtn || !input) return;
+
+            const state = getAdminLockoutState();
+            const remainingMs = state.lockedUntil - Date.now();
+            if (remainingMs > 0) {
+                const secs = Math.ceil(remainingMs / 1000);
+                banner.classList.remove('hidden');
+                text.textContent = `Brute-force protection active. Try again in ${secs}s.`;
+                submitBtn.disabled = true;
+                input.disabled = true;
+                if (!lockoutTimerInterval) {
+                    lockoutTimerInterval = setInterval(() => {
+                        if (getAdminLockoutState().lockedUntil <= Date.now()) {
+                            clearInterval(lockoutTimerInterval);
+                            lockoutTimerInterval = null;
+                            updateAdminLockoutUI();
+                        } else {
+                            updateAdminLockoutUI();
+                        }
+                    }, 1000);
+                }
+            } else {
+                banner.classList.add('hidden');
+                submitBtn.disabled = false;
+                input.disabled = false;
+            }
+        }
+
+        function updateAdminCycleUI() {
+            const { daysLeft } = getFifteenDayCycleInfo();
+            const el = document.getElementById('cycleCountdownText');
+            if (el) {
+                el.textContent = `SHA-256 Protected • Rotates in ${daysLeft} day${daysLeft === 1 ? '' : 's'}`;
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
+                info: 'bg-slate-900/95 border-cyan-500/50 text-cyan-200'
+            };
+            toast.className = `px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold backdrop-blur-md transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function renderAll() {
+            updateAccountHeaderUI();
+            renderCreatorFilters();
+            renderGenreFilters();
+            renderHeroSpotlight();
+            renderGamesGrid();
+            renderCommunityTopicFilters();
+            renderCommunityFeed();
+            renderCreatorsShowcase();
+        }
+
+        window.addEventListener('resize', () => {
+            applyGameViewportScale();
+        });
+
+        renderAll();
+    </script>
+</body>
+</html>
