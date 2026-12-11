@@ -168,6 +168,35 @@
   </section>
 </main>
 
+  <div class="tabs">
+    <button class="tab active" id="tabGames" onclick="switchTab('games')">Indie Games</button>
+    <button class="tab" id="tabCommunity" onclick="switchTab('community')">Community Feed</button>
+  </div>
+
+  <!-- GAMES VIEW -->
+  <section id="gamesView">
+    <div id="adminGameForm" class="form-box hidden">
+      <h3>Publish New Game (Admin)</h3>
+      <input type="text" id="gameTitle" placeholder="Game Title" />
+      <input type="text" id="gameUrl" placeholder="Play Link (https://...)" />
+      <textarea id="gameDesc" rows="2" placeholder="Short description of your game..."></textarea>
+      <button class="primary" onclick="addGame()">Publish Game</button>
+    </div>
+    <div id="gamesList" class="grid"></div>
+  </section>
+
+  <!-- COMMUNITY VIEW -->
+  <section id="communityView" class="hidden">
+    <div class="form-box">
+      <h3>Post to Community</h3>
+      <input type="text" id="postAuthor" placeholder="Your CreatorTag (e.g., @player1)" />
+      <textarea id="postContent" rows="3" placeholder="Share an update, feedback, or game idea..."></textarea>
+      <button class="primary" onclick="addPost()">Post Update</button>
+    </div>
+    <div id="postsList" style="display:flex; flex-direction:column; gap:1rem;"></div>
+  </section>
+</main>
+
 <!-- ADMIN MODAL -->
 <div id="adminModal" class="modal-backdrop">
   <div class="modal">
@@ -187,7 +216,6 @@
   const SUPABASE_URL = "https://tituwgnosuauktuxbsaw.supabase.co";
   const SUPABASE_ANON_KEY = "sb_publishable_FBXV_-7KLuGQhC0a5o0C-g_zMm8fToh";
 
-  // Admin SHA-256 Hash for GC-9K4M-X7P2-W8Q5
   const ADMIN_TAG = "@chadmin";
   const ADMIN_HASH = "e7906c38d1c487c079439128d76f89f76049540c6a24424739a6f14b2762c721";
 
@@ -394,3 +422,118 @@
 </script>
 </body>
 </html>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>Admin Verification</h3>
+    <p style="color:var(--muted); font-size:0.9rem;">Enter your CreatorTag and 16-character cryptographic passcode.</p>
+    <input type="text" id="adminTagInput" placeholder="CreatorTag (@chadmin)" />
+    <input type="password" id="adminPassInput" placeholder="GC-XXXX-XXXX-XXXX" />
+    <div id="adminError" class="error-text hidden"></div>
+    <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+      <button onclick="closeAdminModal()">Cancel</button>
+      <button class="primary" onclick="verifyAdmin()">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SUPABASE_URL = "https://tituwgnosuauktuxbsaw.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_FBXV_-7KLuGQhC0a5o0C-g_zMm8fToh";
+
+  // Admin SHA-256 Hash for GC-9K4M-X7P2-W8Q5
+  const ADMIN_TAG = "@chadmin";
+  const ADMIN_HASH = "e7906c38d1c487c079439128d76f89f76049540c6a24424739a6f14b2762c721";
+
+  let isAdmin = sessionStorage.getItem("gc_admin") === "true";
+  let db = null;
+  let games = [];
+  let posts = [];
+
+  if (SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("sb_publishable_")) {
+    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const badge = document.getElementById("syncStatus");
+    badge.textContent = "Cloud Sync Active";
+    badge.classList.remove("local");
+  }
+
+  function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function switchTab(tab) {
+    document.getElementById("gamesView").classList.toggle("hidden", tab !== "games");
+    document.getElementById("communityView").classList.toggle("hidden", tab !== "community");
+    document.getElementById("tabGames").classList.toggle("active", tab === "games");
+    document.getElementById("tabCommunity").classList.toggle("active", tab === "community");
+  }
+
+  function openAdminModal() {
+    document.getElementById("adminModal").style.display = "flex";
+    document.getElementById("adminError").classList.add("hidden");
+  }
+  function closeAdminModal() {
+    document.getElementById("adminModal").style.display = "none";
+  }
+
+  async function sha256(text) {
+    const data = new TextEncoder().encode(text);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  async function verifyAdmin() {
+    const tag = document.getElementById("adminTagInput").value.trim().toLowerCase();
+    const pass = document.getElementById("adminPassInput").value.trim();
+    const err = document.getElementById("adminError");
+    const hashed = await sha256(pass);
+
+    if (tag === ADMIN_TAG && hashed === ADMIN_HASH) {
+      isAdmin = true;
+      sessionStorage.setItem("gc_admin", "true");
+      closeAdminModal();
+      updateAdminUI();
+      renderGames();
+      renderPosts();
+    } else {
+      err.textContent = "Invalid CreatorTag or Passcode.";
+      err.classList.remove("hidden");
+    }
+  }
+
+  function logoutAdmin() {
+    isAdmin = false;
+    sessionStorage.removeItem("gc_admin");
+    updateAdminUI();
+    renderGames();
+    renderPosts();
+  }
+
+  function updateAdminUI() {
+    document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin);
+    document.getElementById("openAdminBtn").classList.toggle("hidden", isAdmin);
+    document.getElementById("logoutAdminBtn").classList.toggle("hidden", !isAdmin);
+    document.getElementById("adminGameForm").classList.toggle("hidden", !isAdmin);
+  }
+
+  async function loadData() {
+    if (db) {
+      const { data: gData, error: gErr } = await db.from("games").select("*").order("created_at", { ascending: false });
+      const { data: pData, error: pErr } = await db.from("posts").select("*").order("created_at", { ascending: false });
+      if (!gErr && gData) games = gData.map(row => ({ id: row.id, ...row.data }));
+      if (!pErr && pData) posts = pData.map(row => ({ id: row.id, ...row.data }));
+    } else {
+      games = JSON.parse(localStorage.getItem("gc_games") || "[]");
+      posts = JSON.parse(localStorage.getItem("gc_posts") || "[]");
+    }
+    renderGames();
+    renderPosts();
+  }
+
+  async function addGame() {
+    if (!isAdmin) return;
+    const title = document.getElementById("gameTitle").value.trim();
+    const url = document.getElementById("gameUrl").value.trim();
+    const desc = document.getElementById("gameDesc").value.trim();
+    if (!title || !url) return
