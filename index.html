@@ -7,102 +7,259 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #0b0e14;
-      --surface: #131823;
-      --surface-hover: #1a2130;
-      --border: #242d3d;
+      --bg: #07090e;
+      --surface: #111622;
+      --surface-2: #171e2e;
+      --surface-hover: #1e273b;
+      --border: #263147;
       --primary: #6366f1;
+      --primary-glow: rgba(99, 102, 241, 0.35);
       --primary-hover: #4f46e5;
+      --cyan: #06b6d4;
       --accent: #10b981;
       --danger: #ef4444;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; }
+    body {
+      background: radial-gradient(circle at top center, #131b31 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* HEADER */
     header {
-      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 2rem;
+      padding: 0.9rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
-    .logo span { color: var(--primary); }
+    .brand { display: flex; align-items: center; gap: 0.75rem; }
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 0 0 16px var(--primary-glow);
+    }
+    .logo { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+    .logo span { color: var(--cyan); }
     nav { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+
     button {
-      background: var(--surface-hover);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
       cursor: pointer;
       font-weight: 600;
       font-size: 0.9rem;
-      transition: 0.15s;
+      transition: all 0.18s ease;
     }
-    button:hover { border-color: var(--primary); }
-    button.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
-    button.primary:hover { background: var(--primary-hover); }
+    button:hover { border-color: var(--primary); transform: translateY(-1px); }
+    button.primary {
+      background: linear-gradient(135deg, var(--primary), #4f46e5);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+    button.primary:hover { filter: brightness(1.1); }
     button.danger { background: rgba(239, 68, 68, 0.15); border-color: var(--danger); color: #fca5a5; }
+
     .badge {
       font-size: 0.75rem;
-      padding: 0.25rem 0.6rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.15);
+      background: rgba(16, 185, 129, 0.14);
       color: var(--accent);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
     .badge.local {
       background: rgba(245, 158, 11, 0.15);
       color: #fbbf24;
       border-color: rgba(245, 158, 11, 0.3);
     }
-    main { max-width: 1000px; margin: 2rem auto; padding: 0 1.25rem; }
-    .tabs { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
-    .tab { background: transparent; border: none; color: var(--muted); font-size: 1rem; padding: 0.4rem 0.8rem; }
-    .tab.active { color: #fff; border-bottom: 2px solid var(--primary); border-radius: 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+
+    main { max-width: 1120px; margin: 1.75rem auto 3rem; padding: 0 1.25rem; }
+
+    /* HERO BANNER */
+    .hero {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(6, 182, 212, 0.12));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .hero h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 0.4rem; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 540px; line-height: 1.5; }
+    .stats { display: flex; gap: 1rem; }
+    .stat-box {
+      background: rgba(11, 15, 25, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1.15rem;
+      text-align: center;
+      min-width: 95px;
+    }
+    .stat-num { font-size: 1.35rem; font-weight: 800; color: var(--cyan); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* TABS & CONTROLS */
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+    }
+    .tabs { display: flex; gap: 0.5rem; }
+    .tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 0.98rem;
+      padding: 0.5rem 1rem;
+      border-radius: 9px;
+    }
+    .tab:hover { color: #fff; background: var(--surface); transform: none; }
+    .tab.active {
+      color: #fff;
+      background: var(--surface-2);
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
+    }
+
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .pill {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.active, .pill:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .search-box { max-width: 260px; }
+
+    /* GAME GRID & CARDS */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.35rem; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .card h3 { font-size: 1.15rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
-    .meta { font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .card-banner {
+      height: 135px;
+      background: linear-gradient(135deg, #312e81, #0e7490);
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 0.75rem;
+    }
+    .genre-tag {
+      background: rgba(7, 9, 14, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--cyan);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .card-body { padding: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+    .card h3 { font-size: 1.18rem; font-weight: 700; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.5; flex: 1; }
+    .card-footer {
+      padding: 0.9rem 1.2rem;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 9, 14, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* FORMS & INPUTS */
     .form-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
+      border-radius: 14px;
+      padding: 1.35rem;
       margin-bottom: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.8rem;
     }
-    input, textarea {
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    input, textarea, select {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 9px;
+      font-size: 0.93rem;
       width: 100%;
     }
-    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -112,7 +269,7 @@
     .modal {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 1.5rem;
       width: 100%;
       max-width: 420px;
@@ -127,7 +284,8 @@
 <body>
 
 <header>
-  <div style="display:flex; align-items:center; gap:0.75rem;">
+  <div class="brand">
+    <div class="logo-icon">G</div>
     <div class="logo">Games<span>Con</span></div>
     <span id="syncStatus" class="badge local">Connecting...</span>
   </div>
@@ -139,49 +297,66 @@
 </header>
 
 <main>
-  <div class="tabs">
-    <button class="tab active" id="tabGames" onclick="switchTab('games')">Indie Games</button>
-    <button class="tab" id="tabCommunity" onclick="switchTab('community')">Community Feed</button>
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div>
+      <h1>Discover & Play Indie Worlds</h1>
+      <p>Your live community arcade for browser games, devlogs, and player feedback synced in real time.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-num" id="statGames">0</div>
+        <div class="stat-label">Games</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="statPosts">0</div>
+        <div class="stat-label">Posts</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN NAVIGATION TABS -->
+  <div class="nav-bar">
+    <div class="tabs">
+      <button class="tab active" id="tabGames" onclick="switchTab('games')">Indie Games</button>
+      <button class="tab" id="tabCommunity" onclick="switchTab('community')">Community Feed</button>
+    </div>
   </div>
 
   <!-- GAMES VIEW -->
   <section id="gamesView">
     <div id="adminGameForm" class="form-box hidden">
       <h3>Publish New Game (Admin)</h3>
-      <input type="text" id="gameTitle" placeholder="Game Title" />
-      <input type="text" id="gameUrl" placeholder="Play Link (https://...)" />
+      <div class="form-row">
+        <input type="text" id="gameTitle" placeholder="Game Title" />
+        <select id="gameGenre">
+          <option value="Action">Genre: Action</option>
+          <option value="Platformer">Genre: Platformer</option>
+          <option value="Puzzle">Genre: Puzzle</option>
+          <option value="Multiplayer">Genre: Multiplayer</option>
+          <option value="Arcade">Genre: Arcade</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <input type="text" id="gameUrl" placeholder="Play Link (https://...)" />
+        <input type="text" id="gameImg" placeholder="Cover Image URL (optional)" />
+      </div>
       <textarea id="gameDesc" rows="2" placeholder="Short description of your game..."></textarea>
-      <button class="primary" onclick="addGame()">Publish Game</button>
+      <button class="primary" onclick="addGame()">Publish to Arcade</button>
     </div>
-    <div id="gamesList" class="grid"></div>
-  </section>
 
-  <!-- COMMUNITY VIEW -->
-  <section id="communityView" class="hidden">
-    <div class="form-box">
-      <h3>Post to Community</h3>
-      <input type="text" id="postAuthor" placeholder="Your CreatorTag (e.g., @player1)" />
-      <textarea id="postContent" rows="3" placeholder="Share an update, feedback, or game idea..."></textarea>
-      <button class="primary" onclick="addPost()">Post Update</button>
+    <div class="filter-row">
+      <div class="pills" id="genrePills">
+        <button class="pill active" onclick="setGenre('All', this)">All</button>
+        <button class="pill" onclick="setGenre('Action', this)">Action</button>
+        <button class="pill" onclick="setGenre('Platformer', this)">Platformer</button>
+        <button class="pill" onclick="setGenre('Puzzle', this)">Puzzle</button>
+        <button class="pill" onclick="setGenre('Multiplayer', this)">Multiplayer</button>
+        <button class="pill" onclick="setGenre('Arcade', this)">Arcade</button>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search games..." oninput="renderGames()" />
     </div>
-    <div id="postsList" style="display:flex; flex-direction:column; gap:1rem;"></div>
-  </section>
-</main>
 
-  <div class="tabs">
-    <button class="tab active" id="tabGames" onclick="switchTab('games')">Indie Games</button>
-    <button class="tab" id="tabCommunity" onclick="switchTab('community')">Community Feed</button>
-  </div>
-
-  <!-- GAMES VIEW -->
-  <section id="gamesView">
-    <div id="adminGameForm" class="form-box hidden">
-      <h3>Publish New Game (Admin)</h3>
-      <input type="text" id="gameTitle" placeholder="Game Title" />
-      <input type="text" id="gameUrl" placeholder="Play Link (https://...)" />
-      <textarea id="gameDesc" rows="2" placeholder="Short description of your game..."></textarea>
-      <button class="primary" onclick="addGame()">Publish Game</button>
-    </div>
     <div id="gamesList" class="grid"></div>
   </section>
 
@@ -219,7 +394,15 @@
   const ADMIN_TAG = "@chadmin";
   const ADMIN_HASH = "e7906c38d1c487c079439128d76f89f76049540c6a24424739a6f14b2762c721";
 
+  const BANNER_GRADIENTS = [
+    "linear-gradient(135deg, #4f46e5, #06b6d4)",
+    "linear-gradient(135deg, #7c3aed, #ec4899)",
+    "linear-gradient(135deg, #059669, #0284c7)",
+    "linear-gradient(135deg, #d97706, #dc2626)"
+  ];
+
   let isAdmin = sessionStorage.getItem("gc_admin") === "true";
+  let currentGenre = "All";
   let db = null;
   let games = [];
   let posts = [];
@@ -242,231 +425,11 @@
     document.getElementById("tabCommunity").classList.toggle("active", tab === "community");
   }
 
-  function openAdminModal() {
-    document.getElementById("adminModal").style.display = "flex";
-    document.getElementById("adminError").classList.add("hidden");
-  }
-  function closeAdminModal() {
-    document.getElementById("adminModal").style.display = "none";
-  }
-
-  async function sha256(text) {
-    const data = new TextEncoder().encode(text);
-    const hash = await crypto.subtle.digest("SHA-256", data);
-    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  async function verifyAdmin() {
-    const tag = document.getElementById("adminTagInput").value.trim().toLowerCase();
-    const pass = document.getElementById("adminPassInput").value.trim();
-    const err = document.getElementById("adminError");
-    const hashed = await sha256(pass);
-
-    if (tag === ADMIN_TAG && hashed === ADMIN_HASH) {
-      isAdmin = true;
-      sessionStorage.setItem("gc_admin", "true");
-      closeAdminModal();
-      updateAdminUI();
-      renderGames();
-      renderPosts();
-    } else {
-      err.textContent = "Invalid CreatorTag or Passcode.";
-      err.classList.remove("hidden");
-    }
-  }
-
-  function logoutAdmin() {
-    isAdmin = false;
-    sessionStorage.removeItem("gc_admin");
-    updateAdminUI();
+  function setGenre(genre, btn) {
+    currentGenre = genre;
+    document.querySelectorAll("#genrePills .pill").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
     renderGames();
-    renderPosts();
-  }
-
-  function updateAdminUI() {
-    document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin);
-    document.getElementById("openAdminBtn").classList.toggle("hidden", isAdmin);
-    document.getElementById("logoutAdminBtn").classList.toggle("hidden", !isAdmin);
-    document.getElementById("adminGameForm").classList.toggle("hidden", !isAdmin);
-  }
-
-  async function loadData() {
-    if (db) {
-      const { data: gData, error: gErr } = await db.from("games").select("*").order("created_at", { ascending: false });
-      const { data: pData, error: pErr } = await db.from("posts").select("*").order("created_at", { ascending: false });
-      if (!gErr && gData) games = gData.map(row => ({ id: row.id, ...row.data }));
-      if (!pErr && pData) posts = pData.map(row => ({ id: row.id, ...row.data }));
-    } else {
-      games = JSON.parse(localStorage.getItem("gc_games") || "[]");
-      posts = JSON.parse(localStorage.getItem("gc_posts") || "[]");
-    }
-    renderGames();
-    renderPosts();
-  }
-
-  async function addGame() {
-    if (!isAdmin) return;
-    const title = document.getElementById("gameTitle").value.trim();
-    const url = document.getElementById("gameUrl").value.trim();
-    const desc = document.getElementById("gameDesc").value.trim();
-    if (!title || !url) return alert("Please enter a game title and play link.");
-
-    const id = "game_" + Date.now();
-    const gameObj = { title, url, desc, date: new Date().toLocaleDateString() };
-
-    if (db) {
-      const { error } = await db.from("games").insert([{ id, data: gameObj }]);
-      if (error) return alert("Database error: " + error.message);
-      await loadData();
-    } else {
-      games.unshift({ id, ...gameObj });
-      localStorage.setItem("gc_games", JSON.stringify(games));
-      renderGames();
-    }
-    document.getElementById("gameTitle").value = "";
-    document.getElementById("gameUrl").value = "";
-    document.getElementById("gameDesc").value = "";
-  }
-
-  async function deleteGame(id) {
-    if (!isAdmin) return;
-    if (db) {
-      await db.from("games").delete().eq("id", id);
-      await loadData();
-    } else {
-      games = games.filter(g => g.id !== id);
-      localStorage.setItem("gc_games", JSON.stringify(games));
-      renderGames();
-    }
-  }
-
-  async function addPost() {
-    const author = document.getElementById("postAuthor").value.trim() || "@anonymous";
-    const content = document.getElementById("postContent").value.trim();
-    if (!content) return alert("Write something before posting!");
-
-    const id = "post_" + Date.now();
-    const postObj = { author, content, date: new Date().toLocaleString() };
-
-    if (db) {
-      const { error } = await db.from("posts").insert([{ id, data: postObj }]);
-      if (error) return alert("Database error: " + error.message);
-      await loadData();
-    } else {
-      posts.unshift({ id, ...postObj });
-      localStorage.setItem("gc_posts", JSON.stringify(posts));
-      renderPosts();
-    }
-    document.getElementById("postContent").value = "";
-  }
-
-  async function deletePost(id) {
-    if (!isAdmin) return;
-    if (db) {
-      await db.from("posts").delete().eq("id", id);
-      await loadData();
-    } else {
-      posts = posts.filter(p => p.id !== id);
-      localStorage.setItem("gc_posts", JSON.stringify(posts));
-      renderPosts();
-    }
-  }
-
-  function renderGames() {
-    const list = document.getElementById("gamesList");
-    if (games.length === 0) {
-      list.innerHTML = `<p style="color:var(--muted);">No games published yet. Admin can sign in to add games!</p>`;
-      return;
-    }
-    list.innerHTML = games.map(g => `
-      <div class="card">
-        <div>
-          <h3>${escapeHTML(g.title)}</h3>
-          <p style="margin-top:0.4rem;">${escapeHTML(g.desc || "Indie title on GamesCon")}</p>
-        </div>
-        <div class="meta">
-          <span>${escapeHTML(g.date || "")}</span>
-          <div style="display:flex; gap:0.5rem;">
-            <a href="${escapeHTML(g.url)}" target="_blank"><button class="primary">Play</button></a>
-            ${isAdmin ? `<button class="danger" onclick="deleteGame('${g.id}')">Delete</button>` : ""}
-          </div>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function renderPosts() {
-    const list = document.getElementById("postsList");
-    if (posts.length === 0) {
-      list.innerHTML = `<p style="color:var(--muted);">No community posts yet. Be the first to share something!</p>`;
-      return;
-    }
-    list.innerHTML = posts.map(p => `
-      <div class="card">
-        <div class="meta">
-          <strong style="color:var(--primary);">${escapeHTML(p.author)}</strong>
-          <span>${escapeHTML(p.date || "")}</span>
-        </div>
-        <p style="color:var(--text); margin-top:0.4rem;">${escapeHTML(p.content)}</p>
-        ${isAdmin ? `<div style="text-align:right;"><button class="danger" onclick="deletePost('${p.id}')">Remove Post</button></div>` : ""}
-      </div>
-    `).join("");
-  }
-
-  if (db) {
-    setInterval(loadData, 5000);
-  }
-
-  updateAdminUI();
-  loadData();
-</script>
-</body>
-</html>
-
-<!-- ADMIN MODAL -->
-<div id="adminModal" class="modal-backdrop">
-  <div class="modal">
-    <h3>Admin Verification</h3>
-    <p style="color:var(--muted); font-size:0.9rem;">Enter your CreatorTag and 16-character cryptographic passcode.</p>
-    <input type="text" id="adminTagInput" placeholder="CreatorTag (@chadmin)" />
-    <input type="password" id="adminPassInput" placeholder="GC-XXXX-XXXX-XXXX" />
-    <div id="adminError" class="error-text hidden"></div>
-    <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
-      <button onclick="closeAdminModal()">Cancel</button>
-      <button class="primary" onclick="verifyAdmin()">Unlock</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  const SUPABASE_URL = "https://tituwgnosuauktuxbsaw.supabase.co";
-  const SUPABASE_ANON_KEY = "sb_publishable_FBXV_-7KLuGQhC0a5o0C-g_zMm8fToh";
-
-  // Admin SHA-256 Hash for GC-9K4M-X7P2-W8Q5
-  const ADMIN_TAG = "@chadmin";
-  const ADMIN_HASH = "e7906c38d1c487c079439128d76f89f76049540c6a24424739a6f14b2762c721";
-
-  let isAdmin = sessionStorage.getItem("gc_admin") === "true";
-  let db = null;
-  let games = [];
-  let posts = [];
-
-  if (SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.startsWith("sb_publishable_")) {
-    db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const badge = document.getElementById("syncStatus");
-    badge.textContent = "Cloud Sync Active";
-    badge.classList.remove("local");
-  }
-
-  function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-  }
-
-  function switchTab(tab) {
-    document.getElementById("gamesView").classList.toggle("hidden", tab !== "games");
-    document.getElementById("communityView").classList.toggle("hidden", tab !== "community");
-    document.getElementById("tabGames").classList.toggle("active", tab === "games");
-    document.getElementById("tabCommunity").classList.toggle("active", tab === "community");
   }
 
   function openAdminModal() {
@@ -476,64 +439,3 @@
   function closeAdminModal() {
     document.getElementById("adminModal").style.display = "none";
   }
-
-  async function sha256(text) {
-    const data = new TextEncoder().encode(text);
-    const hash = await crypto.subtle.digest("SHA-256", data);
-    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  async function verifyAdmin() {
-    const tag = document.getElementById("adminTagInput").value.trim().toLowerCase();
-    const pass = document.getElementById("adminPassInput").value.trim();
-    const err = document.getElementById("adminError");
-    const hashed = await sha256(pass);
-
-    if (tag === ADMIN_TAG && hashed === ADMIN_HASH) {
-      isAdmin = true;
-      sessionStorage.setItem("gc_admin", "true");
-      closeAdminModal();
-      updateAdminUI();
-      renderGames();
-      renderPosts();
-    } else {
-      err.textContent = "Invalid CreatorTag or Passcode.";
-      err.classList.remove("hidden");
-    }
-  }
-
-  function logoutAdmin() {
-    isAdmin = false;
-    sessionStorage.removeItem("gc_admin");
-    updateAdminUI();
-    renderGames();
-    renderPosts();
-  }
-
-  function updateAdminUI() {
-    document.getElementById("adminBadge").classList.toggle("hidden", !isAdmin);
-    document.getElementById("openAdminBtn").classList.toggle("hidden", isAdmin);
-    document.getElementById("logoutAdminBtn").classList.toggle("hidden", !isAdmin);
-    document.getElementById("adminGameForm").classList.toggle("hidden", !isAdmin);
-  }
-
-  async function loadData() {
-    if (db) {
-      const { data: gData, error: gErr } = await db.from("games").select("*").order("created_at", { ascending: false });
-      const { data: pData, error: pErr } = await db.from("posts").select("*").order("created_at", { ascending: false });
-      if (!gErr && gData) games = gData.map(row => ({ id: row.id, ...row.data }));
-      if (!pErr && pData) posts = pData.map(row => ({ id: row.id, ...row.data }));
-    } else {
-      games = JSON.parse(localStorage.getItem("gc_games") || "[]");
-      posts = JSON.parse(localStorage.getItem("gc_posts") || "[]");
-    }
-    renderGames();
-    renderPosts();
-  }
-
-  async function addGame() {
-    if (!isAdmin) return;
-    const title = document.getElementById("gameTitle").value.trim();
-    const url = document.getElementById("gameUrl").value.trim();
-    const desc = document.getElementById("gameDesc").value.trim();
-    if (!title || !url) return
